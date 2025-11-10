@@ -100,7 +100,6 @@ class LinkedList {
     // update tail and unlink nextNode from tail
     let node = this.#head;
     while (node?.nextNode) {
-      console.log(`reading ${node.value}`);
       if (node.nextNode.nextNode === null) {
         node.nextNode = null;
         break;
@@ -112,6 +111,44 @@ class LinkedList {
 
     return returnNode;
   }
+
+  contains(value) {
+    let node = this.#head;
+    while (node !== null) {
+      if (node.value === value) return true;
+
+      node = node.nextNode;
+    }
+
+    return false;
+  }
+
+  find(value) {
+    let node = this.#head;
+    let index = 0;
+    while (node !== null) {
+      if (node.value === value) return index;
+
+      index += 1;
+      node = node.nextNode;
+    }
+
+    return null;
+  }
+
+  toString() {
+    let result = "";
+
+    let node = this.#head;
+    while (node !== null) {
+      result += `(${node.value}) -> `;
+
+      node = node.nextNode;
+    }
+    result += "null";
+
+    return result;
+  }
 }
 
 // TESTS
@@ -121,6 +158,7 @@ ll.append(1);
 ll.append(2);
 ll.append(3);
 ll.prepend(0);
+console.log(ll.toString());
 console.log("size " + ll.size);
 console.log("tail " + ll.tail.value);
 console.log("head " + ll.head.value);
@@ -132,18 +170,21 @@ console.log("3: " + ll.at(3).value);
 console.log("4: " + ll.at(4));
 console.log("popping");
 console.log("popped: " + ll.pop().value);
-console.log("new head: " + ll.head.value);
-console.log("new tail: " + ll.tail.value);
+console.log(ll.toString());
 console.log("new size: " + ll.size);
 console.log("2: " + ll.at(2).value);
 console.log("popped: " + ll.pop().value);
 console.log("popped: " + ll.pop().value);
-console.log(ll.size);
-console.log(ll.head.value);
-console.log(ll.tail.value);
+console.log(ll.toString());
 console.log("popped: " + ll.pop().value);
-console.log(ll.size);
 ll.append(1);
 ll.append(2);
+ll.append(3);
+ll.prepend(0);
 console.log(ll.head.value);
 console.log(ll.tail.value);
+console.log(ll.contains(2));
+console.log(ll.contains(5));
+console.log(ll.find(2));
+console.log(ll.find(5));
+console.log(ll.toString());

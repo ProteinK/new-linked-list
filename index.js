@@ -59,6 +59,7 @@ class LinkedList {
     const node = new Node(value);
     if (this.#tail === null) {
       this.#tail = node;
+      this.#head = node;
     } else {
       this.#tail.nextNode = node;
       this.#tail = node;
@@ -69,10 +70,22 @@ class LinkedList {
     const node = new Node(value);
     if (this.#head === null) {
       this.#head = node;
+      this.#tail = node;
     } else {
       node.nextNode = this.#head;
       this.#head = node;
     }
+  }
+
+  at(index) {
+    let counter = 0;
+    let node = this.#head;
+    while (counter < index && node !== null) {
+      node = node.nextNode;
+      counter += 1;
+    }
+
+    return node;
   }
 }
 
@@ -80,3 +93,15 @@ class LinkedList {
 
 const ll = new LinkedList();
 console.log(ll.size);
+ll.append("tail");
+ll.prepend("head");
+ll.append("new tail");
+ll.prepend("new head");
+console.log(ll.size);
+console.log(ll.tail.value);
+console.log(ll.head.value);
+console.log("at");
+console.log(ll.at(0).value);
+console.log(ll.at(2).value);
+console.log(ll.at(3).value);
+console.log(ll.at(4));

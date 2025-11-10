@@ -87,21 +87,63 @@ class LinkedList {
 
     return node;
   }
+
+  pop() {
+    // NOTE: this would be easier and more efficient if we had a previousNode property
+    if (this.#tail === null) throw new Error("Empty list");
+
+    const returnNode = this.#tail;
+    this.#tail = null;
+    // if head is the same as tail
+    if (this.#head.nextNode === null) this.#head = null;
+
+    // update tail and unlink nextNode from tail
+    let node = this.#head;
+    while (node?.nextNode) {
+      console.log(`reading ${node.value}`);
+      if (node.nextNode.nextNode === null) {
+        node.nextNode = null;
+        break;
+      }
+      node = node.nextNode;
+    }
+    // node is now set to the last one, i.e. the tail
+    this.#tail = node;
+
+    return returnNode;
+  }
 }
 
 // TESTS
 
 const ll = new LinkedList();
-console.log(ll.size);
-ll.append("tail");
-ll.prepend("head");
-ll.append("new tail");
-ll.prepend("new head");
-console.log(ll.size);
-console.log(ll.tail.value);
-console.log(ll.head.value);
+ll.append(1);
+ll.append(2);
+ll.append(3);
+ll.prepend(0);
+console.log("size " + ll.size);
+console.log("tail " + ll.tail.value);
+console.log("head " + ll.head.value);
 console.log("at");
-console.log(ll.at(0).value);
-console.log(ll.at(2).value);
-console.log(ll.at(3).value);
-console.log(ll.at(4));
+console.log("0: " + ll.at(0).value);
+console.log("1: " + ll.at(1).value);
+console.log("2: " + ll.at(2).value);
+console.log("3: " + ll.at(3).value);
+console.log("4: " + ll.at(4));
+console.log("popping");
+console.log("popped: " + ll.pop().value);
+console.log("new head: " + ll.head.value);
+console.log("new tail: " + ll.tail.value);
+console.log("new size: " + ll.size);
+console.log("2: " + ll.at(2).value);
+console.log("popped: " + ll.pop().value);
+console.log("popped: " + ll.pop().value);
+console.log(ll.size);
+console.log(ll.head.value);
+console.log(ll.tail.value);
+console.log("popped: " + ll.pop().value);
+console.log(ll.size);
+ll.append(1);
+ll.append(2);
+console.log(ll.head.value);
+console.log(ll.tail.value);
